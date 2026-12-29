@@ -1,0 +1,43 @@
+name: Check Chapter 1
+
+on:
+  workflow_dispatch:
+    inputs:
+      build:
+        type: boolean
+        description: Include the strict Lean build and core examples
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    env:
+      LEAN_NUM_THREADS: "2"
+    steps:
+      - name: Check out this revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Verify the source, correspondence and arithmetic
+        if: ${{ !inputs.build }}
+        run: ./scripts/verify.sh --static
+
+      - name: Install Lean and fetch the Mathlib cache
+        if: ${{ inputs.build }}
+        uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1.8.0
+        with:
+          auto-config: "false"
+          build: "false"
+          test: "false"
+          lint: "false"
+          use-mathlib-cache: "true"
+          use-github-cache: "false"
+
+      - name: Run the static checks, strict build and core examples
+        if: ${{ inputs.build }}
+        run: ./scripts/verify.sh

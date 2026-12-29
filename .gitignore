@@ -1,0 +1,11 @@
+/.lake/
+/build/
+/.venv/
+__pycache__/
+*.pyc
+.DS_Store
+*.olean
+*.olean.*
+*.ilean
+*.ir
+/.vscode/

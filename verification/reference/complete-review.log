@@ -1,0 +1,11 @@
+CQL 2564 declarations checked
+CQLConditional 0 declarations checked
+56397a36002ba3b03683d10874a211fb288df41c · 1560 clients, 32371 reports, 257 on welfare clients
+56397a36002ba3b03683d10874a211fb288df41c · 178/178 strict clients · all output hashes and source IDs checked
+Build completed successfully (10629 jobs).
+CQL 1601 modules, 15827 public sweep, 18242 private-inclusive
+CQLConditional 246 modules, 2290 public sweep, 2727 private-inclusive
+Three additional C.6 Lean clients and the exact reduction grid matched.
+Selection estimates matched on both finite history grids and the filtration control.
+Three-menu comparisons matched the independent exact arithmetic grid.
+Seven pinned vendor files, 185 declarations, G.17 and 48 Mathlib probes checked.

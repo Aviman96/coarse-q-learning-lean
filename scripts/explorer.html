@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Coarse Q-learning · Theorem index</title>
+<style>
+:root{
+  --paper:#fdfcf8; --leaf:#f4f4ed; --ink:#152e30; --caption:#526566;
+  --teal:#086253; --wash:#e0eee6; --rule:#d8dfd7; --red:#913d24;
+  --sans:system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:Georgia,"Times New Roman",serif;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.53 var(--sans)}
+main{display:flex;flex-direction:column;max-width:1760px;margin:auto;height:100vh;height:100dvh}
+button,select,input{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{border:none;background:none;padding:0}
+button:hover,a:hover{color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+button:disabled{opacity:.34;pointer-events:none}
+:focus-visible{outline:2px solid #b85327;outline-offset:3px}
+a{color:var(--teal)}
+code,kbd,pre{font: .92em/1.5 var(--mono)}
+kbd{font-size:12px;padding:1px 5px;background:#fafbf8;border:1px solid var(--rule);border-radius:4px}
+[hidden]{display:none!important}
+header,#controls,.nav,.row-meta,.decl,.about-head,.path,.choice,.locator,.toolbar,.topline,.footer{
+  display:flex;align-items:center;gap:12px
+}
+header{padding:19px clamp(20px,3vw,54px);border-bottom:1px solid var(--rule);gap:17px}
+.logo{width:44px;height:40px;flex-shrink:0}
+.brand{font:normal clamp(23px,2.4vw,36px)/1.15 var(--serif);letter-spacing:-.04em}
+.subbrand{border-left:1px solid #bcc9bf;padding:2px 0 2px 19px;font-size:15px;letter-spacing:.015em}
+.push{margin-left:auto}
+.stamp{font-size:13px;color:var(--caption)}
+.help{padding:7px 13px;border:1px solid #b4c6bc;border-radius:4px;color:var(--teal);font-size:13px;font-weight:600}
+.reader{display:grid;grid-template-columns:clamp(330px,28vw,455px) minmax(0,1fr);flex:1;min-height:0}
+#browse{border-right:1px solid var(--rule);display:flex;flex-direction:column;min-height:0;background:var(--leaf)}
+#controls{flex-direction:column;align-items:stretch;padding:22px 22px 10px;gap:11px}
+.search{display:flex;align-items:center;gap:10px;border:1px solid #bccbc1;padding:0 12px;border-radius:5px;background:var(--paper)}
+.search:focus-within{outline:2px solid var(--teal);outline-offset:1px}
+.search svg{width:17px;flex:none;color:var(--caption)}
+.search input{border:0;outline:none;background:none;width:100%;padding:11px 0;min-width:0;font-size:15px}
+.choice{gap:0;display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #c8d2c8}
+.choice button{padding:8px 0 11px;font-size:14px;color:var(--caption);font-weight:550;white-space:nowrap;margin-bottom:-1px;border-bottom:2px solid transparent}
+.choice [aria-pressed=true]{color:var(--teal);border-color:var(--teal)}
+.toolbar{gap:10px}
+.toolbar select{min-width:0;width:50%;font-size:13px;background:var(--paper);border:1px solid var(--rule);padding:8px;border-radius:4px}
+.topline{justify-content:space-between;font-size:12px;color:var(--caption);min-height:22px}
+.topline button{color:var(--teal);font-weight:600}
+#results{border-top:1px solid var(--rule);overflow-y:auto;min-height:0;scrollbar-width:thin;padding-bottom:24px}
+.item{display:block;width:100%;padding:15px 22px 16px;text-align:left;border-bottom:1px solid var(--rule)}
+.item:hover{background:#e8eee6;color:inherit;text-decoration:none}
+.item:focus-visible{outline-offset:-3px}
+.item[aria-current=true]{background:var(--wash);box-shadow:inset 4px 0 var(--teal)}
+.row-meta{justify-content:space-between;margin-bottom:4px}
+.row-meta strong{font-size:13px;letter-spacing:.01em;color:var(--teal);overflow-wrap:anywhere}
+.row-meta small{flex-shrink:0;font-size:12px;color:var(--caption);font-variant-numeric:tabular-nums}
+.item-title{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font:18px/1.33 var(--serif)}
+.item.secondary .item-title{font:14px/1.47 var(--sans);color:var(--caption)}
+#empty{padding:22px 24px;color:var(--caption)}
+#empty button{display:block;color:var(--teal);font-weight:600;margin-top:12px}
+#paper{overflow:auto;min-width:0;padding:32px clamp(26px,4.4vw,91px) 60px}
+.sheet{max-width:975px;margin:auto;min-width:0}
+.nav{justify-content:space-between;gap:8px}
+.brow,.tag,.section-title,.count,.pill{font:650 11px/1.5 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.brow{color:var(--red);font-size:12px;letter-spacing:.125em}
+.nav-buttons{display:flex;align-items:center;gap:5px}
+.nav-buttons button{width:34px;height:32px;display:grid;place-items:center;border:1px solid var(--rule);border-radius:4px;color:var(--teal)}
+.nav-buttons button:hover{background:var(--wash)}
+.nav-position{padding-right:7px;color:var(--caption);font-size:12px;font-variant-numeric:tabular-nums}
+.nav-buttons svg{width:18px;stroke:currentColor;fill:none;stroke-width:1.55}
+h1,h2,h3,p{margin:0}
+h1{font:normal clamp(31px,3.55vw,57px)/1.08 var(--serif);letter-spacing:-.035em;margin:19px 0;max-width:31ch;overflow-wrap:anywhere;text-wrap:pretty}
+.locator{flex-wrap:wrap;gap:7px 21px;color:var(--caption);font-size:13px;font-variant-numeric:tabular-nums;margin:0 0 21px}
+.locator code{color:var(--teal);font-size:12px;background:var(--wash);padding:3px 7px;border-radius:3px;overflow-wrap:anywhere}
+.locator strong{color:var(--ink);font-weight:550}
+#parent{font-size:14px;display:block;margin:11px 0 5px;text-align:left;color:var(--teal)}
+.scope{border-top:1px solid var(--rule);padding-top:21px}
+.section-title,.tag{color:var(--caption)}
+#summary{font:normal clamp(19px,1.53vw,24px)/1.5 var(--serif);margin:7px 0 0;text-wrap:pretty;max-width:78ch}
+#more{margin-top:12px;color:var(--teal);font-size:14px;font-weight:550}
+#subclaims{margin-top:26px}
+.part-link{display:block;text-align:left;width:100%;padding:12px 0;border-bottom:1px solid var(--rule);font-size:14px}
+.part-link strong{display:block;color:var(--teal);overflow-wrap:anywhere;margin-bottom:4px}
+#lean{margin-top:27px}
+.count{color:var(--teal);letter-spacing:0;font-size:12px;margin-left:6px}
+#declarations{border:1px solid #cbd9ce;border-radius:6px;margin-top:10px;overflow:hidden}
+details+details{border-top:1px solid #cbd9ce}
+summary.decl{cursor:pointer;background:#eff4ed;padding:14px 16px;list-style:none;gap:10px}
+summary.decl:focus-visible{outline-offset:-3px}
+summary::-webkit-details-marker{display:none}
+summary code{color:#0a5247;font-weight:600;overflow-wrap:anywhere;line-height:1.35}
+summary:hover{background:#e6efe7}
+summary::after{content:"+";font:22px/1 sans-serif;color:var(--teal);margin-left:auto}
+details[open] summary::after{content:"−"}
+.kind{color:var(--caption);font-size:12px}
+.path{background:#f8faf6;border-block:1px solid var(--rule);gap:10px;justify-content:space-between;padding:10px 16px}
+.path code{font-size:12px;overflow-wrap:anywhere;color:var(--caption)}
+.path button{white-space:nowrap;font-size:12px;color:var(--teal);font-weight:600}
+.code{max-height:min(42vh,295px);overflow:auto;background:#fff;margin:0;padding:13px 0;font:13px/1.77 var(--mono);tab-size:2}
+.code:focus-visible{outline-offset:-2px}
+.code div{display:table;min-width:100%}
+.code.wrapped div{display:block}
+.code.wrapped span.line{display:grid;grid-template-columns:4.7em minmax(0,1fr);white-space:pre-wrap;overflow-wrap:anywhere}
+.code.wrapped .source{min-width:0}
+.path .code-tools{display:flex;align-items:center;gap:14px}
+.path .code-tools button[aria-pressed=true]{text-decoration:underline;text-underline-offset:3px}
+.code span.line{display:block;padding:0 19px 0 0}
+.code i{font-style:normal;text-align:right;display:inline-block;font-variant-numeric:tabular-nums;width:4.7em;padding-right:1.2em;user-select:none;color:#71827d}
+.code b{font-weight:600;color:#82401e}
+.code em{font-style:normal;color:#41735e}
+.target{background:#fff0d6;box-shadow:inset 3px 0 #c87b2a}
+.axioms{font-size:12px;color:var(--caption);border-top:1px solid var(--rule);padding:11px 16px;background:#f8faf6}
+.axioms code{display:inline-block;color:var(--ink);font-size:12px;margin:2px 2px}
+.footer{border-top:1px solid var(--rule);padding:15px 0 0;margin-top:32px;justify-content:space-between;flex-wrap:wrap;font-size:12px;color:var(--caption)}
+.footer button{color:var(--teal)}
+dialog{background:var(--paper);max-width:min(660px,94vw);max-height:90dvh;border:1px solid var(--rule);border-radius:8px;padding:25px 31px;color:var(--ink)}
+dialog::backdrop{background:rgba(15,35,34,.5)}
+dialog h2{font:32px/1.2 var(--serif);letter-spacing:-.025em}
+dialog h3{font-size:15px;margin-top:18px}
+dialog p{margin:6px 0 11px;font-size:14px;line-height:1.58}
+dialog summary{font-weight:550;color:var(--teal);cursor:pointer}
+dialog pre{white-space:pre-wrap;font-size:12px}
+#toggle{display:none}
+.sr-only{position:absolute;height:1px;width:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+@media(max-width:980px){
+  .stamp{display:none}
+  .help{margin-left:auto}
+  #paper{padding:25px 25px 50px}
+  .reader{grid-template-columns:305px minmax(0,1fr)}
+  #controls{padding-inline:16px}
+  .item{padding-inline:17px}
+  .kind{display:none}
+  .choice button{font-size:13px}
+  .path{flex-wrap:wrap;gap:7px}
+  .path .code-tools{justify-content:space-between}
+  .search kbd{display:none}
+}
+@media(max-width:755px){
+  header{gap:9px;padding:13px 16px}
+  .logo{width:30px;height:30px}
+  .subbrand,.help{display:none}
+  .brand{font-size:23px}
+  .reader{display:flex;flex-direction:column}
+  #paper{padding:19px 18px 34px}
+  #toggle{display:block;margin-left:auto;border:1px solid #b4c6bc;border-radius:4px;padding:6px 10px;font-size:13px;color:var(--teal);font-weight:600}
+  #browse{display:none;border:0}
+  .reader.open #browse{display:flex;flex:1}
+  .reader.open #paper{display:none}
+  #controls{padding-top:12px}
+  .search input{font-size:16px}
+  h1{font-size:clamp(28px,6.6vw,35px);margin:12px 0 18px}
+  .locator{gap:8px 14px;font-size:12px}
+  .brow{font-size:11px}
+  .nav-position{font-size:11px}
+  #summary{font-size:19px}
+  .code{font-size:12px}
+  .code i{width:3.6em;padding-right:.8em}
+  summary.decl{padding:12px;font-size:14px}
+  .path{padding:9px 12px;flex-wrap:wrap;row-gap:5px}
+  .path .code-tools{width:100%;justify-content:space-between}
+  .path code{font-size:11.5px}
+  .code.wrapped span.line{grid-template-columns:3.6em minmax(0,1fr);padding-right:10px}
+  dialog{padding:20px}
+  dialog h2{font-size:27px}
+}
+@media (max-width:375px){.brand{font-size:21px}.nav-position{display:none}.logo{width:24px}}
+@media print{
+  header, #browse,.nav-buttons,#more,.path button,.footer button,#subclaims,.code{display:none}
+  main,.reader,#paper{display:block;overflow:visible;height:auto} #paper{padding:0}
+  .decl{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <svg class="logo" viewBox="0 0 46 41" fill="none" aria-hidden="true">
+    <g stroke="#086253" stroke-width="1.6"><path d="M5 31 16 11l13 20 12-20M5 31h24M16 11h25"/></g>
+    <g fill="#086253"><circle cx="5" cy="31" r="4"/><circle cx="16" cy="11" r="4"/><circle cx="29" cy="31" r="4"/></g>
+    <circle cx="41" cy="11" r="4" fill="#a14a2a"/>
+  </svg>
+  <span class="brand">Coarse Q-learning</span>
+  <span class="subbrand">Theorem index</span>
+  <span class="stamp push">Manuscript of 24 December 2026</span>
+  <button class="help guide">Reading guide</button>
+  <button id="toggle" aria-expanded="false" aria-controls="browse">Browse</button>
+</header>
+<div id="reader" class="reader">
+  <aside id="browse" aria-label="Search the correspondence index">
+    <div id="controls">
+      <label class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/>
+        </svg>
+        <input id="find" type="search" aria-label="Search statements, Lean names or pages" placeholder="Search title, name, page…" autocomplete="off" spellcheck="false">
+        <kbd aria-hidden="true">/</kbd>
+      </label>
+      <div class="choice" role="group" aria-label="Index coverage">
+        <button id="named" aria-pressed="true">Named · 100</button>
+        <button id="all" aria-pressed="false">All records · 818</button>
+      </div>
+      <div class="toolbar">
+        <select id="part" aria-label="Manuscript section"><option value="">All sections</option></select>
+        <select id="type" aria-label="Statement type"><option value="">All types</option></select>
+      </div>
+      <div class="topline">
+        <span id="matches" role="status"></span>
+        <button id="reset" hidden>Clear filters</button>
+      </div>
+    </div>
+    <div id="results" role="navigation" aria-label="Matching statements"></div>
+    <div id="empty" hidden>No matching records. Try another phrase or broaden the filters.
+      <button id="expand">Search all records</button>
+    </div>
+  </aside>
+  <article id="paper" tabindex="-1" aria-labelledby="title">
+    <div class="sheet">
+      <div class="nav">
+        <span id="crumb" class="brow"></span>
+        <div class="nav-buttons">
+          <span class="nav-position" id="position"></span>
+          <button id="prev" title="Previous result" aria-label="Previous result">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+          </button>
+          <button id="next" title="Next result" aria-label="Next result">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+      <button id="parent" hidden></button>
+      <h1 id="title"></h1>
+      <div class="locator" id="locator"></div>
+      <section class="scope" aria-labelledby="scope-label">
+        <h2 class="section-title" id="scope-label">Formalized scope</h2>
+        <p id="summary"></p>
+        <button id="more" aria-controls="subclaims" hidden></button>
+      </section>
+      <section id="subclaims" hidden aria-label="Related records"></section>
+      <section id="lean" aria-labelledby="lean-label">
+        <h2 class="section-title" id="lean-label">Lean declarations <span id="total" class="count"></span></h2>
+        <div id="declarations"></div>
+      </section>
+      <div class="footer"><span>Aviman Satpathy · Lean 4.36.0</span>
+        <button class="guide">Scope, citation &amp; licence</button>
+      </div>
+    </div>
+  </article>
+</div>
+<noscript>Enable JavaScript locally or open docs/THEOREMS.md from the source distribution.</noscript>
+</main>
+<dialog id="guide" aria-labelledby="guide-title">
+  <div class="about-head">
+    <h2 id="guide-title">Reading the index</h2>
+    <form method="dialog" class="push"><button class="help" style="display:inline-block">Close</button></form>
+  </div>
+  <p>This file contains the correspondence table and all 894 Lean files cited directly. It works offline. The manuscript and the remaining modules are separate.</p>
+  <h3>Find a result</h3>
+  <p>Press <kbd>/</kbd> to search titles, identifiers, summaries and Lean names. For a physical PDF page, enter <code>page 20</code>. Choose <b>All records</b> to include proof steps, examples and other supporting material. Select a declaration to inspect its source. Its first line is highlighted.</p>
+  <h3>What was checked</h3>
+  <p>The 100 named statements include definitions, assumptions and a remark. The 818 overlapping records cite 2,564 distinct declarations through the ordinary <code>CQL</code> import. The descriptions summarize the reviewed scope. Read the Lean hypotheses and the manuscript together to assess the correspondence.</p>
+  <p>The axiom lists here concern the cited declarations. Two uncited library reports understate dependencies, and supplementary tests found private equations with visibility problems. See <code>docs/LIMITATIONS.md</code> in the source distribution. This reader does not run Lean.</p>
+  <h3>Credit</h3>
+  <p>Aviman Satpathy. <i>Coarse Q-learning in Lean 4</i>. Version 1.0.0-rc.1. Formalization based on revision <code>56397a3</code>.</p>
+  <p>Philippe Jehiel and Aviman Satpathy. <i>Learning to Choose with Categories: Theory and an Application to Algorithmic Prominence</i>. Manuscript of 24 December 2026.</p>
+  <details><summary>Software licence</summary><pre id="licence"></pre></details>
+</dialog>
+<script type="application/json" id="data">CQL_INDEX_DATA</script>
+<script>
+"use strict"
+const el = id => document.getElementById(id)
+const {claims, declarations, sources, license} = JSON.parse(el("data").textContent)
+el("data").remove()
+el("licence").textContent = license
+const byId = new Map(claims.map(r => [r.id, r]))
+const groups = new Map()
+const simplify = value => value.normalize("NFKC").toLowerCase().replace(/[-–_]/g," ")
+const chapter = part => part === "Main" ? "Main text" : "Appendix " + part
+const kind = text => text[0].toUpperCase()+text.slice(1).replaceAll("_"," ")
+const span = text => { const [a,b] = text.split("-"); return a === b ? a : a + "–" + b }
+const make = (tag, cls, value) => {
+  const node = document.createElement(tag)
+  if (cls) node.className = cls
+  if (value !== undefined) node.textContent = value
+  return node
+}
+for (const row of claims) {
+  const parent = byId.get(row.parent)
+  if (!groups.has(row.parent)) groups.set(row.parent, [])
+  groups.get(row.parent).push(row)
+  row.names = row.lean.split(" ")
+  const [a,b] = row.pdf24.split("-").map(Number)
+  row.pages = [a,b]
+  row.search = simplify([row.id,chapter(row.chapter),row.heading,row.title,row.lean,row.scope,
+    parent.heading,parent.title,row.kind,...row.names.map(n => declarations[n].origin)].join(" "))
+}
+for (const part of ["Main", ..."ABCDEFGHI"]) el("part").add(new Option(chapter(part),part))
+let named = true, current = "Main.Th4", matches = [], selected
+let buttons = new Map()
+const mobile = matchMedia("(max-width:755px)")
+function toggleBrowse(open) {
+  el("reader").classList.toggle("open",open)
+  el("toggle").textContent = open ? "Read" : "Browse"
+  el("toggle").setAttribute("aria-expanded",String(open))
+  if (open) reveal()
+}
+function reveal() {
+  const node = buttons.get(current), box = el("results")
+  if (!node || !box.clientHeight) return
+  const gap = node.getBoundingClientRect().top - box.getBoundingClientRect().top
+  if (gap < 0 || gap+node.offsetHeight > box.clientHeight)
+    box.scrollTop += gap-(box.clientHeight-node.offsetHeight)/2
+}
+function fillTypes() {
+  const type = el("type"), previous = type.value
+  type.options.length = 1
+  const types = new Set(claims.filter(r => !named || r.heading).map(r => r.kind))
+  for (const t of Array.from(types).sort()) type.add(new Option(kind(t), t))
+  if (types.has(previous)) type.value = previous
+  el("named").setAttribute("aria-pressed",String(named))
+  el("all").setAttribute("aria-pressed",String(!named))
+}
+function newItem(row) {
+  const button = make("button", row.heading ? "item" : "item secondary")
+  const meta = make("span","row-meta")
+  const pages = span(row.pdf24)
+  meta.append(make("strong",null,row.heading || row.id),make("small",null,"p"+(pages.includes("–") ? "p. " : ". ")+pages))
+  button.append(meta,make("span","item-title",row.title || row.scope))
+  button.dataset.key = row.id
+  button.onclick = () => select(row.id)
+  buttons.set(row.id,button)
+  return button
+}
+function filter({jump=false}={}) {
+  const term = simplify(el("find").value.trim())
+  const part = el("part").value, type = el("type").value
+  const page = term.match(/^(?:(?:page|p\.?|pdf)\s*)?(\d+)$/)
+  const namedQuery = /^(theorem|proposition|lemma|corollary|definition|assumption|remark)\s+[a-i]?[.\d]+$/.test(term)
+  const words = term.split(/\s+/).filter(Boolean)
+  matches = claims.filter(r => (!named || r.heading) && (!part || r.chapter === part)
+    && (!type || r.kind === type) && (!namedQuery || simplify(byId.get(r.parent).heading) === term) && (page ?
+      +page[1] >= r.pages[0] && +page[1] <= r.pages[1] : words.every(w => r.search.includes(w))))
+  const exact = matches.findIndex(r => [r.id,r.heading,r.title].some(t => term && simplify(t) === term))
+  if (exact > 0) matches.unshift(matches.splice(exact,1)[0])
+  buttons = new Map()
+  el("results").replaceChildren(...matches.map(newItem))
+  el("matches").textContent = matches.length + (named ? " statement" : " record") + (matches.length === 1 ? "" : "s")
+  el("empty").hidden = matches.length > 0
+  el("expand").hidden = !named && !part && !type
+  el("reset").hidden = !term && !part && !type && named
+  if (matches.length > 0 && (jump || !buttons.has(current))) current = matches[0].id
+  if (jump) el("results").scrollTop = 0
+  render()
+  if (!jump) reveal()
+}
+function clearFilters(all,keepQuery) {
+  named = !all
+  if (!keepQuery) el("find").value=""
+  el("part").value = el("type").value = ""
+  fillTypes()
+}
+function select(key, recordHistory=true) {
+  if (!byId.has(key)) return
+  current = key
+  if (!buttons.has(key)) {
+    clearFilters(true,false)
+    filter()
+  } else render()
+  if (recordHistory && location.hash !== "#"+key) location.hash = key
+  if (mobile.matches) toggleBrowse(false)
+  reveal()
+  el("paper").focus({preventScroll:true})
+}
+function move(step) {
+  const i = matches.findIndex(r => r.id === current)
+  if (i !== -1 && matches[i+step]) select(matches[i+step].id)
+}
+function addLocation(label,text) {
+  const unit = make("span")
+  unit.append(make("strong",null,label+" "),text)
+  el("locator").append(unit)
+}
+const keywords = /(--.*$|\/-.*$|.*? -\/$)|\b(theorem|variable|def|structure|namespace|end|lemma|abbrev|by|have|let|obtain|exact|apply|intro|rw|simpa|simp|using|where|fun|import|open|private|public|noncomputable|instance|inductive)\b/g
+function addCode(node,text) {
+  let index = 0
+  for (const found of text.matchAll(keywords)) {
+    node.append(text.slice(index,found.index),make(found[1] ? "em" : "b",null,found[0]))
+    index = found.index + found[0].length
+  }
+  node.append(text.slice(index))
+}
+function codePane(d) {
+  const box = make("pre","code")
+  box.tabIndex = 0
+  box.setAttribute("aria-label",d.origin+", starting at line "+d.line)
+  const block = make("div")
+  let target
+  sources[d.origin].forEach((text,i) => {
+    const row = make("span","line")
+    const number = make("i",null,i+1)
+    number.setAttribute("aria-hidden","true")
+    row.append(number)
+    const source = make("span","source")
+    addCode(source,text)
+    row.append(source)
+    if (i+1 === Number(d.line)) {
+      target = row
+      row.classList.add("target")
+    }
+    block.append(row)
+  })
+  box.append(block)
+  const scroll = () => {
+    if (!box.isConnected || !box.clientHeight) return
+    const before = target.getBoundingClientRect().top-box.getBoundingClientRect().top+box.scrollTop
+    box.scrollTop = Math.max(0,before-2.6*parseFloat(getComputedStyle(box).lineHeight))
+    box.scrollLeft = 0
+  }
+  requestAnimationFrame(scroll)
+  return {box,scroll}
+}
+function disclosure(name) {
+  const d = declarations[name], wrap = make("details")
+  const summary = make("summary","decl")
+  summary.append(make("span","kind",d.kind),make("code",null,name))
+  wrap.append(summary)
+  function show() {
+    if (!wrap.open || wrap.children.length > 1) return
+    const path = make("div","path")
+    const {box,scroll} = codePane(d)
+    const reset = make("button",null,"Go to line " + d.line)
+    reset.onclick = scroll
+    const wrapLines = make("button",null,"Wrap lines")
+    const tools = make("span","code-tools")
+    function setWrap(on) {
+      wrapLines.setAttribute("aria-pressed",String(on))
+      box.classList.toggle("wrapped",on)
+      requestAnimationFrame(scroll)
+    }
+    setWrap(matchMedia("(max-width:980px)").matches)
+    wrapLines.onclick = () => setWrap(!box.classList.contains("wrapped"))
+    tools.append(wrapLines,reset)
+    path.append(make("code",null,d.origin), tools)
+    const axioms = make("div","axioms","Reported axioms  ")
+    for (const ax of d.axioms.split(" ")) axioms.append(make("code",null,ax))
+    wrap.append(path,box,axioms)
+  }
+  wrap.ontoggle = show
+  return wrap
+}
+function render() {
+  const row = byId.get(current), parent = byId.get(row.parent)
+  const index = matches.findIndex(r => r.id === current)
+  if (selected) selected.removeAttribute("aria-current")
+  selected = buttons.get(current)
+  if (selected) selected.setAttribute("aria-current","true")
+  el("position").textContent = index < 0 ? "" : (index+1)+" of "+matches.length
+  el("prev").disabled = index <= 0
+  el("next").disabled = index < 0 || index === matches.length-1
+  el("crumb").textContent = chapter(row.chapter)+"  /  "+(row.heading || kind(row.kind))
+  el("title").textContent = row.title || row.id
+  el("locator").replaceChildren()
+  if (row.heading) el("locator").append(make("code",null,row.id))
+  addLocation("PDF",span(row.pdf24))
+  addLocation("TeX",span(row.lines))
+  if (row.proof_lines !== "-") addLocation("Proof",row.proof_lines.split(" ").map(span).join(", "))
+  el("summary").textContent = row.scope
+  el("parent").hidden = parent === row
+  el("parent").textContent = "← "+(parent.heading || parent.id)+(parent.title ? " · "+parent.title : "")
+  el("parent").onclick = () => select(parent.id)
+  const parts = groups.get(row.parent).filter(s => s.id !== row.id && s.id !== parent.id)
+  const more = el("more"), sub = el("subclaims")
+  sub.replaceChildren()
+  for (const s of parts) {
+    const target = make("button","part-link")
+    target.append(make("strong",null,s.id),s.scope)
+    target.onclick = () => select(s.id)
+    sub.append(target)
+  }
+  more.hidden = !parts.length
+  function expand(show) {
+    sub.hidden = !show
+    more.setAttribute("aria-expanded",String(show))
+    more.textContent = (show ? "−  Hide " : "+  View ")+parts.length+" related record"+(parts.length===1?"":"s")
+  }
+  expand(false)
+  more.onclick = () => expand(sub.hidden)
+  el("total").textContent = row.names.length
+  const disclosures = row.names.map(disclosure)
+  el("declarations").replaceChildren(...disclosures)
+  disclosures[0].open = true
+  el("paper").scrollTop = 0
+  document.title = (row.heading || row.id)+" · Coarse Q-learning"
+}
+el("toggle").onclick = () => toggleBrowse(!el("reader").classList.contains("open"))
+el("find").oninput = () => filter({jump:true})
+el("part").onchange = el("type").onchange = () => filter({jump:true})
+for (const mode of ["named","all"]) el(mode).onclick = () => {
+  named = mode === "named"
+  fillTypes()
+  filter()
+}
+el("reset").onclick = () => {clearFilters(false,false);filter()}
+el("expand").onclick = () => {clearFilters(true,true);filter()}
+el("prev").onclick = () => move(-1)
+el("next").onclick = () => move(1)
+for (const btn of document.querySelectorAll(".guide")) btn.onclick = () => el("guide").showModal()
+document.addEventListener("keydown",event => {
+  if (el("guide").open || event.ctrlKey || event.metaKey || event.altKey) return
+  const typing = document.activeElement === el("find")
+  if (event.key === "/" && !typing) {
+    event.preventDefault()
+    if (mobile.matches) toggleBrowse(true)
+    el("find").focus()
+    el("find").select()
+  } else if (event.key === "Escape" && mobile.matches) {
+    toggleBrowse(false)
+    el("paper").focus({preventScroll:true})
+  } else if (event.key === "Enter" && typing && matches.length) select(matches[0].id)
+  else if (["ArrowDown","ArrowUp"].includes(event.key) &&
+    (typing || document.activeElement.classList.contains("item"))) {
+    const i = matches.findIndex(r => r.id === document.activeElement.dataset.key)
+    const target = matches[i + (event.key === "ArrowDown" ? 1 : -1)]
+    if (target) {event.preventDefault();buttons.get(target.id).focus()}
+    else if (i === 0) el("find").focus()
+  }
+})
+window.addEventListener("hashchange",() => {
+  const key = location.hash.slice(1) || "Main.Th4"
+  if (key !== current && byId.has(key)) select(key,false)
+})
+mobile.addEventListener("change",() => {toggleBrowse(false);reveal();render()})
+const start = byId.get(location.hash.slice(1))
+if (start) {current=start.id;named=Boolean(start.heading)}
+fillTypes()
+filter()
+</script>
+</body>
+</html>

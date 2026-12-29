@@ -1,0 +1,15 @@
+scope	cause	owner	declaration	dependency	providers
+exported	private part	CQL.Dynamics.RelativeJointDynamics	_private.CQL.Dynamics.RelativeJointDynamics.0.CQL.tangentCoordinates.eq_1	_private.CQL.Dynamics.RelativeJointDynamics.0.CQL.tangentCoordinates	CQL.Dynamics.RelativeJointDynamics
+exported	private part	CQL.Dynamics.RelativeJointDynamics	_private.CQL.Dynamics.RelativeJointDynamics.0.CQL.tangentCoordinates.eq_1	_private.CQL.Dynamics.RelativeJointDynamics.0.CQL.tangentCoordinates	CQL.Dynamics.RelativeJointDynamics
+exported	private part	CQL.Math.ExpTangentLocus	_private.CQL.Math.ExpTangentLocus.0.CQL.ExpTangent.jointKer.eq_1	_private.CQL.Math.ExpTangentLocus.0.CQL.ExpTangent.jointKer	CQL.Math.ExpTangentLocus
+exported	private part	CQL.Math.ExpTangentLocus	_private.CQL.Math.ExpTangentLocus.0.CQL.ExpTangent.jointKer.eq_1	_private.CQL.Math.ExpTangentLocus.0.CQL.ExpTangent.jointKer	CQL.Math.ExpTangentLocus
+exported	private import	CQL.Math.LogDegree	_private.CQL.Math.LogDegree.0.CQL.ExpTangent.logD.eq_1	CQL.ExpTangent.logD	CQL.Math.LogDifferentials
+exported	private import	CQL.Math.LogDegree	_private.CQL.Math.LogDegree.0.CQL.ExpTangent.logD.eq_1	CQL.ExpTangent.logD	CQL.Math.LogDifferentials
+exported	private part	CQL.Math.LocalizedIdentity	_private.CQL.Math.LocalizedIdentity.0.CQL.Orientation.truncated.eq_1	_private.CQL.Math.LocalizedIdentity.0.CQL.Orientation.truncated	CQL.Math.LocalizedIdentity
+exported	private part	CQL.Math.LocalizedIdentity	_private.CQL.Math.LocalizedIdentity.0.CQL.Orientation.truncated.eq_1	_private.CQL.Math.LocalizedIdentity.0.CQL.Orientation.truncated	CQL.Math.LocalizedIdentity
+exported	private part	CQL.Probability.CalendarReward	_private.CQL.Probability.CalendarReward.0.CQL.Probability.classContribution.eq_1	_private.CQL.Probability.CalendarReward.0.CQL.Probability.classContribution	CQL.Probability.CalendarReward
+exported	private part	CQL.Probability.CalendarReward	_private.CQL.Probability.CalendarReward.0.CQL.Probability.classContribution.eq_1	_private.CQL.Probability.CalendarReward.0.CQL.Probability.classContribution	CQL.Probability.CalendarReward
+exported	private part	CQL.Probability.ObservedHistory	_private.CQL.Probability.ObservedHistory.0.CQL.Probability.appendObservation.eq_1	_private.CQL.Probability.ObservedHistory.0.CQL.Probability.appendObservation	CQL.Probability.ObservedHistory
+exported	private part	CQL.Probability.ObservedHistory	_private.CQL.Probability.ObservedHistory.0.CQL.Probability.appendObservation.eq_1	_private.CQL.Probability.ObservedHistory.0.CQL.Probability.appendObservation	CQL.Probability.ObservedHistory
+exported	private part	CQL.Probability.EntryAverages	_private.CQL.Probability.EntryAverages.0.CQL.Probability.wordAverage.eq_1	_private.CQL.Probability.EntryAverages.0.CQL.Probability.wordAverage	CQL.Probability.EntryAverages
+exported	private part	CQL.Probability.EntryAverages	_private.CQL.Probability.EntryAverages.0.CQL.Probability.wordAverage.eq_1	_private.CQL.Probability.EntryAverages.0.CQL.Probability.wordAverage	CQL.Probability.EntryAverages

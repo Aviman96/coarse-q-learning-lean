@@ -1,0 +1,26 @@
+{
+  "counts_diagnostic_sha256": "9b7c0dad8e930e07ca53b1af727e8620de2971e47beae6fda00c3549b9406aaf",
+  "links_sha256": "aa7f06d9ec9f6906abf28587048d8aea814ccd2c9b6f0d21273ac2d5bff9d19b",
+  "modules_sha256": {
+    "CQL": "0cf72e70bddd0e2795c49e3997633830f144023a3e51ec5d0d1d9541ccbb32d3",
+    "CQLConditional": "9a96e94df859c46b2c72f9194daaebe96c6f3359d6827146fbfb744e2ed7b3dd"
+  },
+  "queries_sha256": "94a3fb2d330e000fe0b9b6300054ee03146f97fb001063b0d9016d6ce81c160f",
+  "receipt": "46fead3cc78d374c1628fcaefd01111c36a0a985",
+  "receipt_sha256": {
+    "CQL.lean": "a18a6e06e5bd0c0f4ba6ffaef11dee6766d6dd7c499e467f618036502961caa7",
+    "CQL.log": "6d9c2baaa3d2ad78085299e311b476ae55675b301a4bf18d44ee36a7e6a1e888",
+    "CQLConditional.lean": "aa80e415e9ba82b59bb2c4950acce6c3801c9546fc29299602ca0fb4b4509f3d",
+    "CQLConditional.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "brouwer-release-Applications.log": "5b3b238ab4e4f1404b59f75ba759648929ade970644ce29f803aeea640c0417a",
+    "conditional.log": "78ae5883db90a743318f5896b9313917d2729b226d7eafd140ed1b2f519a550e",
+    "independent-brouwer-Client.log": "1ba57a5a14703f5f6f1a1de6b2b29d75faa5bfed762f5c4c5c3d01c013ebd078",
+    "independent-brouwer-Source.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "private.log": "7c3793581bf827697dd4c1ed17deeda3f32d06580f0ab1e93fe3d38bc5dae1a5",
+    "probe.log": "15add90ea8d4f8172063665fb4e5e9819016b62b78280551c86b4dbabba222f1",
+    "public.log": "8d79572f8a701e0ca665dd06ef14482524d10bfde54f19dc76cd510df5d4877b",
+    "vendor-axioms.log": "541179c41995be1e5e0cf17a5eca7288c2514f2b4857d2793c417ee5cb51ee2e"
+  },
+  "tested_source": "56397a36002ba3b03683d10874a211fb288df41c",
+  "vendor_manifest_sha256": "7b43e0a17ca594f66cbb513aa2c28c9e6da37f29b873a5c60ea30282f91d3b89"
+}

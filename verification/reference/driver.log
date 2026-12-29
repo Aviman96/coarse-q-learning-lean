@@ -1,0 +1,8 @@
+Checking transport at 56397a36002ba3b03683d10874a211fb288df41c
+Checking pinned dependencies, both roots and all private declarations
+Build completed successfully (10629 jobs).
+Checking signed clients, actual G.17 sales and all cited names
+1560 clients, 32371 reports, 257 on welfare clients
+Running the current 178-client audit in import order
+56397a36002ba3b03683d10874a211fb288df41c · 178/178 strict clients · all output hashes and source IDs checked
+Replay passed at 56397a36002ba3b03683d10874a211fb288df41c

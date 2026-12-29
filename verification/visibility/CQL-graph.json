@@ -1,0 +1,28 @@
+{
+  "revision": "56397a36002ba3b03683d10874a211fb288df41c",
+  "root": "CQL",
+  "eligible_public_seeds": 15858,
+  "selected": 24474,
+  "witnesses": 24637,
+  "superseded": 4,
+  "reached": 24403,
+  "by_kind": {
+    "axiom": 14052,
+    "constructor": 864,
+    "def": 7030,
+    "inductive": 771,
+    "quotient": 4,
+    "recursor": 267,
+    "theorem": 1415
+  },
+  "references": 579868,
+  "external_private": 2,
+  "root_private_equations": 38,
+  "reached_affected_by_full_implementations": 13,
+  "reached_residual_by_full_implementations": 12,
+  "local_reach_full": 17436,
+  "naive_extra_owner_pairs": 601,
+  "naive_affected_owners": 199,
+  "missing_from_eligible_consumer": 0,
+  "reached_local_private_from_eligible_consumer": 0
+}

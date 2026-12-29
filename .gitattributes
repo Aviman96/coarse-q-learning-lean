@@ -5,3 +5,10 @@
 *.zip binary
 *.jpg binary
 *.png binary
+
+# Generated tables and reader pages are derived from the verified claim map.
+docs/THEOREMS.md linguist-generated=true
+docs/claims/*.md linguist-generated=true
+verification/*.tsv linguist-generated=true
+verification/regressions/*.tsv linguist-generated=true
+vendor/lean4-fixed-point/** linguist-vendored=true

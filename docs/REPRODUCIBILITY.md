@@ -10,13 +10,13 @@ With Python 3.10 or later and Bash, run
 ./scripts/verify.sh --static
 ```
 
-This checks the frozen inputs, reference files, archived Lean client sources, declaration assignments, manuscript links and generated Markdown. It also executes nine Python arithmetic experiments. A successful static check says nothing about whether Lean compiled the library locally.
+This checks the frozen inputs, reference files, archived Lean client sources, declaration assignments, manuscript links and generated Markdown. Six negative controls test whether the checkers reject deliberately altered inputs and reports. It also executes nine Python arithmetic experiments. A successful static check says nothing about whether Lean compiled the library locally.
 
 ## Environment
 
 The reference platform is 64-bit Linux. Install Git, Bash, Python 3.10 or later and [Elan](https://github.com/leanprover/elan). The checks use only the Python standard library. The [toolchain file](../lean-toolchain) selects Lean 4.36.0. The expected compiler commit is `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`. Mathlib is pinned at `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. The seven source files for the fixed-point theorem are [vendored](../vendor/lean4-fixed-point/README.cql.md).
 
-Allow several hours for a clean build and full client run. As a planning estimate, provide 16 GiB RAM and at least 25 GiB free disk space, including the toolchain, dependencies, caches and temporary outputs. The measured toolchain and installed upstream packages together occupied about 10.4 GiB. If memory is limited, use one client process and set `LEAN_NUM_THREADS=1`. Time and disk use vary with the platform and cache.
+The [clean publication run](../verification/RECEIPT.md) took 5 hours, 16 minutes and 50 seconds on a Linux system with a four-core CPU quota and cached upstream dependencies. As a planning estimate, provide 16 GiB RAM and at least 25 GiB free disk space, including the toolchain, dependencies, caches and temporary outputs. The measured toolchain and installed upstream packages together occupied about 10.4 GiB. If memory is limited, use one client process and set `LEAN_NUM_THREADS=1`. Time and disk use vary with the platform and cache.
 
 ## Clean extended run
 

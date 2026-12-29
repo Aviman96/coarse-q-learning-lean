@@ -40,6 +40,8 @@ import CQL
 
 ## Interpreting verification
 
+The [clean run of 29 December 2026](verification/RECEIPT.md) completed 10,629 Lake jobs. All 1,780 Lean test programs matched their recorded outputs. The [transcripts and checksums](verification/reproduction.zip) can be inspected without rebuilding Lean.
+
 The [verification record](verification/README.md) distinguishes Lean type checking, comparison with recorded outputs and the mathematical judgment that a Lean statement captures a manuscript claim. The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. Two uncited declarations have incomplete axiom reports. A separate diagnostic found visibility failures for 39 private equations. [Known limitations](docs/LIMITATIONS.md) explains the affected imports and how to reproduce the findings.
 
 ## Citation and licence

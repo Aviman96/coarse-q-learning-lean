@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+type: software
+title: "Coarse Q-learning in Lean 4"
+message: "Cite this software and the companion manuscript. Include the checked revision when reporting a reproduction."
+authors:
+  - family-names: Satpathy
+    given-names: Aviman
+version: 1.0.0-rc.1
+license: MIT
+repository-code: "https://github.com/Aviman96/coarse-q-learning-lean"
+abstract: >-
+  Lean 4 formalization of learning with similarity classes, smooth valuation
+  equilibrium, convergence and cycling, welfare, and algorithmic prominence.
+  The correspondence index uses the 24 December 2026 manuscript.
+keywords:
+  - learning
+  - behavioral economics
+  - algorithmic prominence
+  - formal verification
+  - Lean 4
+references:
+  - type: unpublished
+    title: "Learning to Choose with Categories: Theory and an Application to Algorithmic Prominence"
+    authors:
+      - family-names: Jehiel
+        given-names: Philippe
+      - family-names: Satpathy
+        given-names: Aviman
+    year: 2026
+    notes: "Manuscript of 24 December 2026."
